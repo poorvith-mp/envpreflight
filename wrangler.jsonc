@@ -1,14 +1,24 @@
 {
   "name": "envpreflight",
+  "main": "worker/index.js",
   "compatibility_date": "2026-09-23",
   "workers_dev": true,
   "preview_urls": false,
   "build": { "command": "pnpm --filter @envpreflight/docs build" },
   "assets": {
     "directory": "./docs/out",
+    "binding": "ASSETS",
     "html_handling": "drop-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    // HTML goes through the Worker (site kit); hashed Next.js assets are served directly.
+    "run_worker_first": ["/*", "!/_next/*"]
   },
+  // Admin-published site settings and content (read only here). See worker/site-kit.js.
+  "kv_namespaces": [{ "binding": "SITE_KV", "id": "355206b01d0c4e73afc5c0684f3bd698" }],
+  // Daily crawler and AI agent counts (bot_daily).
+  "d1_databases": [
+    { "binding": "ANALYTICS_DB", "database_name": "analytics", "database_id": "895121f2-85ff-4a66-9128-e9539f47a749" }
+  ],
   "routes": [
     { "pattern": "envpreflight.poorvithmp.com", "custom_domain": true }
   ]

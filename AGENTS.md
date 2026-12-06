@@ -15,6 +15,7 @@ pnpm monorepo (`pnpm-workspace.yaml`).
 | `packages/mcp/` | `@envpreflight/mcp`: MCP server with the `envpreflight_check` tool |
 | `packages/vscode/` | `envpreflight-vscode`: status bar item and report panel |
 | `docs/` | Two things: the Next.js static site (`docs/src/app`, exported to `docs/out`) and the repo docs (`docs/overview/`, `docs/checklists/`, `docs/TESTING.md`) |
+| `worker/` | The site Worker: `index.js` serves `docs/out` through the shared site kit (`site-kit.js`, copied from the admin repo) |
 | `fixtures/` | Sample projects the tests run against (mise, tool-versions, npm and pnpm monorepos, fake secrets) |
 | `tests/` | Root-level tests (brand assets); package tests live in each package |
 | `backlog/` | Work not done |
@@ -30,7 +31,7 @@ pnpm monorepo (`pnpm-workspace.yaml`).
 
 ## Workflow rules
 - Tests come with the code, in the same change. See `docs/TESTING.md`.
-- A new check: `docs/checklists/add-check.md`. A release: `docs/checklists/release.md`.
+- A new check: `docs/checklists/add-check.md`. A release: `docs/checklists/release.md`. Security: `docs/checklists/security.md`.
 - A change that makes a doc wrong fixes the doc in the same change (`README.md`, the site, `docs/overview/`). New word → `CONTEXT.md`. New decision → `docs/overview/decisions.md`.
 - Work on `main`. Plain, short words in every document.
 
@@ -39,6 +40,9 @@ pnpm monorepo (`pnpm-workspace.yaml`).
 - **Windows matters:** port checks and fix commands differ (`Stop-Process` vs `kill`; see `ports.win.test.ts`). Test both paths.
 - **Monorepos:** workspace discovery is on by default; `--no-workspaces` scans the root only. Fixtures cover npm and pnpm workspaces.
 - **Package versions:** core, cli and mcp are 1.1.0; the VS Code extension is 1.0.0. Bump them together when the core changes.
+- **`worker/site-kit.js` is a verbatim copy** of `site-kit/site-kit.js` in the admin repo. Don't edit it here; change it in the admin and copy it over (`npm run kit:check` there compares).
+- **Editable site text:** `data-cms` keys in `docs/src/app/page.tsx` must be in `docs/public/_kit/content-schema.json`, and each `default` must be exactly the text on the page today (`tests/site-worker.test.ts`). Read text with `siteText(key)` from `docs/src/site-text.ts` so hydration matches what the Worker wrote.
+- **Site CSP uses script hashes,** regenerated into `worker/csp-hashes.js` by the docs build. Never add `'unsafe-inline'`; see `docs/checklists/security.md`.
 - **CI installs with `--no-frozen-lockfile`,** so a stale `pnpm-lock.yaml` won't fail CI. Commit lockfile changes yourself.
 
 ## Where to look

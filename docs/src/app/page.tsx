@@ -14,6 +14,7 @@ import {
   Copy,
   Check,
 } from 'lucide-react';
+import { siteRich, siteText } from '../site-text';
 
 export default function HomePage() {
   const [copied, setCopied] = useState(false);
@@ -56,14 +57,10 @@ export default function HomePage() {
           <div className="container">
             <div className="hero-badge">
               <Zap size={14} />
-              <span>One command · Zero config · 0.8s runtime</span>
+              <span data-cms="hero.badge">{siteText('hero.badge')}</span>
             </div>
-            <h1>Check your machine can actually run this project.</h1>
-            <p>
-              Before you waste a day finding out it cannot. envpreflight reads the manifests
-              already in your repo and checks your local runtimes, services, Docker, ports,
-              and environment keys in under 3 seconds.
-            </p>
+            <h1 data-cms="hero.title">{siteText('hero.title')}</h1>
+            <p data-cms="hero.intro">{siteText('hero.intro')}</p>
 
             <div className="hero-actions">
               <div
@@ -76,8 +73,8 @@ export default function HomePage() {
                 <span>npx envpreflight</span>
                 {copied ? <Check size={16} color="#16A34A" /> : <Copy size={16} color="#A3A3A3" />}
               </div>
-              <a href="#surfaces" className="btn btn-primary">
-                Explore 3 Surfaces
+              <a href="#surfaces" className="btn btn-primary" data-cms="hero.cta">
+                {siteText('hero.cta')}
               </a>
             </div>
 
@@ -141,8 +138,8 @@ export default function HomePage() {
         {/* Core Principles & Features */}
         <section className="container" id="features">
           <div className="section-title">
-            <h2>Engineered for High-Velocity Devs</h2>
-            <p>Every check runs locally with zero configuration and uncompromising privacy.</p>
+            <h2 data-cms="features.title">{siteText('features.title')}</h2>
+            <p data-cms="features.intro">{siteText('features.intro')}</p>
           </div>
 
           <div className="grid-3">
@@ -150,9 +147,9 @@ export default function HomePage() {
               <div className="card-icon">
                 <Cpu size={22} />
               </div>
-              <h3>Automatic Manifest Detection</h3>
-              <p>
-                Reads <code>.nvmrc</code>, <code>package.json</code>, <code>pyproject.toml</code>, <code>go.mod</code>, <code>rust-toolchain.toml</code>, and <code>docker-compose.yml</code>. Runs only the checks your repo justifies.
+              <h3 data-cms="features.1.title">{siteText('features.1.title')}</h3>
+              <p data-cms="features.1.body">
+                {siteRich('features.1.body', <>Reads <code>.nvmrc</code>, <code>package.json</code>, <code>pyproject.toml</code>, <code>go.mod</code>, <code>rust-toolchain.toml</code>, and <code>docker-compose.yml</code>. Runs only the checks your repo justifies.</>)}
               </p>
             </div>
 
@@ -160,9 +157,9 @@ export default function HomePage() {
               <div className="card-icon">
                 <ShieldCheck size={22} />
               </div>
-              <h3>Zero Value Leakage</h3>
-              <p>
-                Compares key diffs between <code>.env.example</code> and <code>.env</code>. Never parses, reads, logs, or transmits secret values. Complete privacy by design.
+              <h3 data-cms="features.2.title">{siteText('features.2.title')}</h3>
+              <p data-cms="features.2.body">
+                {siteRich('features.2.body', <>Compares key diffs between <code>.env.example</code> and <code>.env</code>. Never parses, reads, logs, or transmits secret values. Complete privacy by design.</>)}
               </p>
             </div>
 
@@ -170,10 +167,8 @@ export default function HomePage() {
               <div className="card-icon">
                 <Activity size={22} />
               </div>
-              <h3>Native Socket Probing</h3>
-              <p>
-                Probes port availability and database services (Postgres, Redis, MySQL, Mongo) with Node standard library sockets. Zero bloated dependencies.
-              </p>
+              <h3 data-cms="features.3.title">{siteText('features.3.title')}</h3>
+              <p data-cms="features.3.body">{siteText('features.3.body')}</p>
             </div>
           </div>
         </section>
@@ -181,8 +176,8 @@ export default function HomePage() {
         {/* 3 Surfaces */}
         <section className="container" id="surfaces" style={{ marginBottom: 100 }}>
           <div className="section-title">
-            <h2>Three Surfaces · One Core</h2>
-            <p>Use envpreflight from the terminal, inside your editor, or connected to AI agents.</p>
+            <h2 data-cms="surfaces.title">{siteText('surfaces.title')}</h2>
+            <p data-cms="surfaces.intro">{siteText('surfaces.intro')}</p>
           </div>
 
           <div style={{ display: 'flex', justifyContent: 'center', gap: 12, marginBottom: 32 }}>
@@ -210,8 +205,8 @@ export default function HomePage() {
             {activeTab === 'cli' && (
               <div>
                 <h3>CLI Tool</h3>
-                <p style={{ marginBottom: 16 }}>
-                  Run in any repository root without installation or install globally:
+                <p style={{ marginBottom: 16 }} data-cms="install.cli.intro">
+                  {siteText('install.cli.intro')}
                 </p>
                 <div className="cmd-box" style={{ width: '100%', marginBottom: 16 }}>
                   <code>npx envpreflight</code>
@@ -225,8 +220,8 @@ export default function HomePage() {
             {activeTab === 'vscode' && (
               <div>
                 <h3>VS Code Extension</h3>
-                <p style={{ marginBottom: 16 }}>
-                  Silent background checks on workspace open. Aggregate status in the status bar (green/amber/red) and interactive side panel with &ldquo;Run in terminal&rdquo; fix triggers.
+                <p style={{ marginBottom: 16 }} data-cms="install.vscode.intro">
+                  {siteText('install.vscode.intro')}
                 </p>
                 <div className="cmd-box" style={{ width: '100%', marginBottom: 16 }}>
                   <code>code --install-extension envpreflight</code>
@@ -237,8 +232,8 @@ export default function HomePage() {
             {activeTab === 'mcp' && (
               <div>
                 <h3>Model Context Protocol (MCP) Server</h3>
-                <p style={{ marginBottom: 16 }}>
-                  Equips Claude Code, Cursor, and Windsurf with the <code>envpreflight_check</code> tool so AI assistants can diagnose setup bottlenecks accurately.
+                <p style={{ marginBottom: 16 }} data-cms="install.mcp.intro">
+                  {siteRich('install.mcp.intro', <>Equips Claude Code, Cursor, and Windsurf with the <code>envpreflight_check</code> tool so AI assistants can diagnose setup bottlenecks accurately.</>)}
                 </p>
                 <pre
                   style={{
@@ -267,7 +262,7 @@ export default function HomePage() {
 
       <footer>
         <div className="container">
-          <p>© 2026 envpreflight. MIT License. Fast, offline, private.</p>
+          <p data-cms="footer.text">{siteText('footer.text')}</p>
         </div>
       </footer>
     </div>

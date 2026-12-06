@@ -1,0 +1,55 @@
+{
+  "site": "envpreflight",
+  "groups": [
+    {
+      "id": "pages",
+      "title": "Page titles",
+      "fields": [
+        { "key": "page:/:title", "label": "Home page title", "type": "text", "max": 70, "default": "envpreflight — Zero-config dev environment health checker" },
+        { "key": "page:/:description", "label": "Home page description", "type": "long", "max": 200, "default": "Check your machine can actually run this project — before you waste a day finding out it cannot. Zero network calls, key privacy guarantee, sub-3s runtime." }
+      ]
+    },
+    {
+      "id": "hero",
+      "title": "Landing hero",
+      "fields": [
+        { "key": "hero.badge", "label": "Badge", "type": "text", "max": 60, "default": "One command · Zero config · 0.8s runtime" },
+        { "key": "hero.title", "label": "Heading", "type": "text", "max": 80, "default": "Check your machine can actually run this project." },
+        { "key": "hero.intro", "label": "Intro", "type": "long", "max": 300, "default": "Before you waste a day finding out it cannot. envpreflight reads the manifests already in your repo and checks your local runtimes, services, Docker, ports, and environment keys in under 3 seconds." },
+        { "key": "hero.cta", "label": "Button label", "type": "text", "max": 30, "default": "Explore 3 Surfaces" }
+      ]
+    },
+    {
+      "id": "features",
+      "title": "Features",
+      "fields": [
+        { "key": "features.title", "label": "Section heading", "type": "text", "max": 60, "default": "Engineered for High-Velocity Devs" },
+        { "key": "features.intro", "label": "Section intro", "type": "long", "max": 200, "default": "Every check runs locally with zero configuration and uncompromising privacy." },
+        { "key": "features.1.title", "label": "Feature 1 title", "type": "text", "max": 50, "default": "Automatic Manifest Detection" },
+        { "key": "features.1.body", "label": "Feature 1 text (plain text once edited)", "type": "long", "max": 300, "default": "Reads .nvmrc, package.json, pyproject.toml, go.mod, rust-toolchain.toml, and docker-compose.yml. Runs only the checks your repo justifies." },
+        { "key": "features.2.title", "label": "Feature 2 title", "type": "text", "max": 50, "default": "Zero Value Leakage" },
+        { "key": "features.2.body", "label": "Feature 2 text (plain text once edited)", "type": "long", "max": 300, "default": "Compares key diffs between .env.example and .env. Never parses, reads, logs, or transmits secret values. Complete privacy by design." },
+        { "key": "features.3.title", "label": "Feature 3 title", "type": "text", "max": 50, "default": "Native Socket Probing" },
+        { "key": "features.3.body", "label": "Feature 3 text", "type": "long", "max": 300, "default": "Probes port availability and database services (Postgres, Redis, MySQL, Mongo) with Node standard library sockets. Zero bloated dependencies." }
+      ]
+    },
+    {
+      "id": "install",
+      "title": "Install and quick start",
+      "fields": [
+        { "key": "surfaces.title", "label": "Section heading", "type": "text", "max": 60, "default": "Three Surfaces · One Core" },
+        { "key": "surfaces.intro", "label": "Section intro", "type": "long", "max": 200, "default": "Use envpreflight from the terminal, inside your editor, or connected to AI agents." },
+        { "key": "install.cli.intro", "label": "CLI intro", "type": "long", "max": 200, "default": "Run in any repository root without installation or install globally:" },
+        { "key": "install.vscode.intro", "label": "VS Code intro", "type": "long", "max": 300, "default": "Silent background checks on workspace open. Aggregate status in the status bar (green/amber/red) and interactive side panel with “Run in terminal” fix triggers." },
+        { "key": "install.mcp.intro", "label": "MCP intro (plain text once edited)", "type": "long", "max": 300, "default": "Equips Claude Code, Cursor, and Windsurf with the envpreflight_check tool so AI assistants can diagnose setup bottlenecks accurately." }
+      ]
+    },
+    {
+      "id": "footer",
+      "title": "Footer",
+      "fields": [
+        { "key": "footer.text", "label": "Footer line", "type": "text", "max": 120, "default": "© 2026 envpreflight. MIT License. Fast, offline, private." }
+      ]
+    }
+  ]
+}
