@@ -96,18 +96,23 @@ function statusPage({ status, title, message, siteName, extraHeaders = {} }) {
   return new Response(html, { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', ...extraHeaders } });
 }
 
-function buildCsp(csp = {}) {
+// Cloudflare Web Analytics (beacon) is allowed everywhere: the admin's Cloudflare panel reads it.
+const CF_BEACON = 'https://static.cloudflareinsights.com';
+const CF_RUM = 'https://cloudflareinsights.com';
+
+function buildCsp(csp = {}, nonce) {
   const list = (k, base) => {
     const all = [...base, ...(csp[k] || [])];
     return (all.length > 1 ? all.filter((v) => v !== "'none'") : all).join(' ');
   };
   return [
     "default-src 'self'",
-    `script-src ${list('script', ["'self'", EDGE_ORIGIN])}`,
+    // The per-page nonce lets Cloudflare's own injected scripts (bot detection) run; Cloudflare copies it from this header.
+    `script-src ${list('script', ["'self'", EDGE_ORIGIN, CF_BEACON, ...(nonce ? [`'nonce-${nonce}'`] : [])])}`,
     `style-src ${list('style', ["'self'", "'unsafe-inline'"])}`,
     `img-src ${list('img', ["'self'", 'data:', 'blob:'])}`,
     `font-src ${list('font', ["'self'", 'data:'])}`,
-    `connect-src ${list('connect', ["'self'", EDGE_ORIGIN])}`,
+    `connect-src ${list('connect', ["'self'", EDGE_ORIGIN, CF_RUM])}`,
     `frame-src ${list('frame', ["'none'"])}`,
     `worker-src ${list('worker', ["'self'", 'blob:'])}`,
     "object-src 'none'",
@@ -128,7 +133,12 @@ export function withSecurityHeaders(response, { csp, permissions, html }) {
   set('Referrer-Policy', 'strict-origin-when-cross-origin');
   set('Permissions-Policy', permissions || 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()');
   set('Cross-Origin-Opener-Policy', 'same-origin');
-  if (html && csp !== false) set('Content-Security-Policy', buildCsp(csp));
+  if (html && csp !== false) {
+    // A nonce makes browsers ignore 'unsafe-inline', so sites that still need it (poorvithmp, for Clerk) get none.
+    const inline = (csp?.script || []).includes("'unsafe-inline'");
+    const nonce = inline ? undefined : btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(16))));
+    set('Content-Security-Policy', buildCsp(csp, nonce));
+  }
   return res;
 }
 
