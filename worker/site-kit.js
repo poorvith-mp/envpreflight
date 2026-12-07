@@ -233,6 +233,27 @@ export function createSiteKit({ siteId, siteName = siteId, csp = {}, permissions
     if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(write);
   }
 
+  async function shareLink(env, ctx, code, request, url, now) {
+    if (!/^[a-z0-9-]{1,40}$/.test(code) || !env.SITE_KV) return null;
+    let link = null;
+    try { link = await env.SITE_KV.get(`link:${siteId}:${code}`, 'json'); } catch { return null; }
+    if (!link || typeof link.target !== 'string' || !link.target.startsWith('/') || link.target.startsWith('//')) return null;
+    const to = new URL(link.target, url.origin);
+    if (to.origin !== url.origin) return null;
+    const tag = (k, v) => { if (v && !to.searchParams.has(k)) to.searchParams.set(k, String(v).slice(0, 100)); };
+    tag('utm_source', link.source);
+    tag('utm_medium', link.medium);
+    tag('utm_campaign', code);
+    // Link previews (WhatsApp, LinkedIn, X unfurlers) and crawlers follow the link but aren't clicks.
+    if (!classifyAgent(request.headers.get('User-Agent')) && env.ANALYTICS_DB) {
+      const day = new Date(now).toISOString().slice(0, 10);
+      const write = env.ANALYTICS_DB.prepare('INSERT INTO link_clicks (site_id, code, day, clicks) VALUES (?, ?, ?, 1) ON CONFLICT (site_id, code, day) DO UPDATE SET clicks = clicks + 1')
+        .bind(siteId, code, day).run().catch(() => {});
+      if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(write);
+    }
+    return withSecurityHeaders(new Response(null, { status: 302, headers: { Location: to.pathname + to.search + to.hash, 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer-when-downgrade' } }), { csp, permissions, html: false });
+  }
+
   function rewrite(response, state, pathname) {
     if (typeof HTMLRewriter === 'undefined') return response;
     const { config, content } = state;
@@ -278,6 +299,12 @@ export function createSiteKit({ siteId, siteName = siteId, csp = {}, permissions
       if (!found || !found.value) return new Response('Not found', { status: 404 });
       const type = found.metadata && /^image\/(png|jpeg|webp|gif|avif)$/.test(found.metadata.contentType) ? found.metadata.contentType : 'application/octet-stream';
       return withSecurityHeaders(new Response(found.value, { headers: { 'Content-Type': type, 'Cache-Control': 'public, max-age=31536000, immutable', 'Content-Disposition': 'inline' } }), headerOpts(false));
+    }
+
+    // Share links: /go/<code> → the link's page with UTM tags, so the visit is credited to it.
+    if (pathname.startsWith('/go/')) {
+      const hit = await shareLink(env, ctx, pathname.slice(4), request, url, now);
+      if (hit) return hit;
     }
 
     const state = await load(env, now);
