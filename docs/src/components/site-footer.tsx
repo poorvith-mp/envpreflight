@@ -14,12 +14,14 @@ const COLUMNS = [
       { href: '/docs#how', label: 'How it works' },
       { href: '/#surfaces', label: 'CLI, VS Code, MCP' },
       { href: '/#ci', label: 'Use it in CI' },
+      { href: '/#faq', label: 'FAQ' },
     ],
   },
   {
     title: 'Resources',
     links: [
       { href: '/docs', label: 'Docs' },
+      { href: '/guides', label: 'Guides' },
       { href: NPM, label: 'npm package', external: true },
       { href: ACTION_REPO, label: 'GitHub Action', external: true },
       { href: `${REPO}/blob/main/CHANGELOG.md`, label: 'Changelog', external: true },
@@ -29,6 +31,8 @@ const COLUMNS = [
     title: 'Project',
     links: [
       { href: '/about', label: 'About' },
+      { href: '/press', label: 'Press kit' },
+      { href: '/llms.txt', label: 'llms.txt' },
       { href: '/privacy', label: 'Privacy and legal' },
       { href: `${REPO}/blob/main/SECURITY.md`, label: 'Security', external: true },
       { href: `${REPO}/issues/new`, label: 'Report an issue', external: true },

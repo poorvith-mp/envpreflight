@@ -24,7 +24,7 @@
           "label": "Docs page title",
           "type": "text",
           "max": 70,
-          "default": "Docs: envpreflight"
+          "default": "envpreflight docs: checks, commands, config and CI"
         },
         {
           "key": "page:/privacy:title",
@@ -38,7 +38,7 @@
           "label": "About page title",
           "type": "text",
           "max": 70,
-          "default": "About: envpreflight"
+          "default": "About Poorvith M P, the builder of envpreflight"
         }
       ]
     },

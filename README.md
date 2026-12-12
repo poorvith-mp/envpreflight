@@ -8,6 +8,8 @@ One command, one report. `envpreflight` reads the manifests already in the repos
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 [![npm version](https://img.shields.io/npm/v/@envpreflight/cli.svg)](https://www.npmjs.com/package/@envpreflight/cli)
 
+**Website:** [envpreflight.poorvithmp.com](https://envpreflight.poorvithmp.com) · [Docs](https://envpreflight.poorvithmp.com/docs) · [Guides](https://envpreflight.poorvithmp.com/guides) · Built by [Poorvith M P](https://poorvithmp.com)
+
 ---
 
 ## Quickstart

@@ -5,11 +5,16 @@ import { Icon, IconTile } from '@/components/icon';
 import { Button } from '@/components/ui/button';
 import { siteText } from '../../site-text';
 import { AUTHOR, REPO } from '@/lib/site';
+import { BASE, PERSON_ID, SOFTWARE_ID, breadcrumbs, graph, pageMeta } from '@/lib/seo';
+import { JsonLd } from '@/components/json-ld';
 
-export const metadata: Metadata = {
-  title: 'About: envpreflight',
-  description: 'Who builds envpreflight, why it exists and the rules it follows.',
-};
+export const metadata: Metadata = pageMeta({
+  path: '/about',
+  card: 'about',
+  title: 'About Poorvith M P, the builder of envpreflight',
+  description:
+    'Poorvith M P is a computer science student in Bengaluru who builds and maintains envpreflight, an open-source check that your machine can run a repo. Why it exists and the rules it follows.',
+});
 
 const RULES: { n: number; icon: IconSvgElement }[] = [
   { n: 1, icon: Idea01Icon },
@@ -137,6 +142,19 @@ export default function AboutPage() {
           </a>
         </Button>
       </section>
+      <JsonLd
+        data={graph(
+          {
+            '@type': 'ProfilePage',
+            '@id': `${BASE}/about#page`,
+            name: 'About Poorvith M P, the builder of envpreflight',
+            url: `${BASE}/about`,
+            mainEntity: { '@id': PERSON_ID },
+            about: { '@id': SOFTWARE_ID },
+          },
+          breadcrumbs([{ name: 'About', path: '/about' }]),
+        )}
+      />
     </div>
   );
 }

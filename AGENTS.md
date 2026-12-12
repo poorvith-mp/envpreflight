@@ -44,6 +44,7 @@ pnpm monorepo (`pnpm-workspace.yaml`).
 - **Editable site text:** `data-cms` keys in any page under `docs/src/app/` must be in `docs/public/_kit/content-schema.json`, and each `default` must be exactly the text on the page today (`tests/site-worker.test.ts`). Read text with `siteText(key)` from `docs/src/site-text.ts` so hydration matches what the Worker wrote.
 - **`envpreflight ui` must never block automation.** It opens only when stdin and stdout are TTYs; otherwise it prints the normal report. Keep its state and drawing pure so `tui.test.ts` covers them.
 - **Site type and fonts:** use the type classes in `docs/src/app/globals.css` (`t-display`, `t-h2`, `t-h3`, `t-lede`, `t-body`) instead of one-off heading sizes; fonts come from `next/font`, so the CSP allows no font CDN.
+- **Search and AI facts live in `docs/src/lib/seo.ts`, `faq.json`, `guides.tsx` and `docs/public/llms.txt`.** When a version, check, flag or surface changes, update them with the README. Structured data must match what a page shows.
 - **Site CSP uses script hashes,** regenerated into `worker/csp-hashes.js` by the docs build. Never add `'unsafe-inline'`; see `docs/checklists/security.md`.
 - **CI installs with `--no-frozen-lockfile`,** so a stale `pnpm-lock.yaml` won't fail CI. Commit lockfile changes yourself.
 

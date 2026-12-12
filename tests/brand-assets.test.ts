@@ -3,14 +3,16 @@ import { describe, expect, it } from 'vitest';
 
 describe('envpreflight product identity', () => {
   it('uses the approved scan-layer mark in the docs shell and metadata', async () => {
-    const [header, layout] = await Promise.all([
+    const [header, layout, seo] = await Promise.all([
       readFile(new URL('../docs/src/components/site-header.tsx', import.meta.url), 'utf8'),
       readFile(new URL('../docs/src/app/layout.tsx', import.meta.url), 'utf8'),
+      readFile(new URL('../docs/src/lib/seo.ts', import.meta.url), 'utf8'),
     ]);
 
     expect(header).toContain('src="/logo-mark.svg"');
     expect(layout).toContain("icon: '/favicon.svg'");
-    expect(layout).toContain("url: '/og.png'");
+    expect(seo).toContain('url: `/social/og/${opts.card}.png`');
+    expect(seo).toContain('url: `/social/x/${opts.card}.png`');
   });
 
   it('ships the approved preflight identity at required sizes', async () => {
@@ -25,5 +27,22 @@ describe('envpreflight product identity', () => {
     expect(pngSize(favicon)).toEqual({ width: 32, height: 32 });
     expect(pngSize(apple)).toEqual({ width: 180, height: 180 });
     expect(pngSize(og)).toEqual({ width: 1200, height: 630 });
+  });
+
+  it('ships every share card at the size its platform expects', async () => {
+    const sizes: Record<string, [number, number]> = {
+      og: [1200, 630],
+      x: [1200, 600],
+      linkedin: [1200, 627],
+      square: [1080, 1080],
+      instagram: [1080, 1350],
+      story: [1080, 1920],
+    };
+    for (const [platform, [width, height]] of Object.entries(sizes)) {
+      for (const card of ['home', 'docs', 'about', 'privacy']) {
+        const png = await readFile(new URL(`../docs/public/social/${platform}/${card}.png`, import.meta.url));
+        expect({ card: `${platform}/${card}`, width: png.readUInt32BE(16), height: png.readUInt32BE(20) }).toEqual({ card: `${platform}/${card}`, width, height });
+      }
+    }
   });
 });

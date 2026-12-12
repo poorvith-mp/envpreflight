@@ -1,0 +1,34 @@
+[
+  {
+    "q": "What is envpreflight?",
+    "a": "envpreflight is a free, open-source command-line tool that checks whether your machine can run a repository before you start. It reads the manifests already in the repo, such as .nvmrc, package.json engines, pyproject.toml, go.mod, docker-compose.yml and .env.example, and reports runtime versions, local services, Docker, ports and .env keys in one list."
+  },
+  {
+    "q": "How do I check if my machine can run a project?",
+    "a": "Run npx @envpreflight/cli in the project root. There is nothing to install or configure. It prints every check as passed, warning or failed, with the command that fixes each failure. Add --fix to run those fixes one at a time, each after you confirm it."
+  },
+  {
+    "q": "What does envpreflight check?",
+    "a": "Node.js, Python, Go and Rust versions against the repo manifests; PostgreSQL (5432), Redis (6379), MySQL (3306) and MongoDB (27017) on their local ports; the Docker daemon and docker compose services; missing keys between .env.example and .env; and ports the app needs that another process already holds, with that process ID."
+  },
+  {
+    "q": "Does envpreflight read my .env secrets?",
+    "a": "No. It compares key names in .env.example and .env and never reads values. No value is stored, printed, logged, returned to an AI agent or written to a report, and the tool makes no network calls. The one exception is --fix, which can copy a value from .env.example into .env after you approve it."
+  },
+  {
+    "q": "Can I run envpreflight in CI or a git hook?",
+    "a": "Yes. Exit codes are fixed: 0 means every check passed, 1 means a blocking failure and 2 means warnings only. Use --format github for annotations and a job summary in GitHub Actions, or --json for scripts. There is also a ready-made GitHub Action, poorvith-mp/envpreflight-action."
+  },
+  {
+    "q": "Does envpreflight work with AI coding agents?",
+    "a": "Yes. The MCP server, @envpreflight/mcp, gives Claude Code, Cursor, Windsurf and other MCP clients an envpreflight_check tool. The agent gets the same result as the CLI, so it can see a stopped database or a busy port before it starts editing code. Secret values are never part of that result."
+  },
+  {
+    "q": "Is envpreflight free, and which systems does it support?",
+    "a": "It is free and MIT licensed. It runs on macOS, Linux and Windows (native PowerShell or WSL) wherever Node.js is installed, since npx runs it. Fix commands follow the system: kill on macOS and Linux, Stop-Process on Windows."
+  },
+  {
+    "q": "Who built envpreflight?",
+    "a": "Poorvith M P, a computer science student in Bengaluru, India, builds and maintains envpreflight. The source code is public at github.com/poorvith-mp/envpreflight. He also builds AIScrubber and GradeForge, listed at poorvithmp.com."
+  }
+]

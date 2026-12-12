@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Interactive terminal UI**: `envpreflight ui` (or `envpreflight --interactive`) opens a full-screen, keyboard-driven view of the report: checks grouped by category, failures first, a detail panel with expected vs found and the fix, and key hints. `f` runs the selected fix after a y/n confirmation (process kills get an extra warning) and logs it for `undo`; `r` re-runs; `i` shows issues only. No new dependencies. Without a terminal (CI, pipes, hooks) it prints the normal report instead of waiting for keys, and it always exits with the usual 0 / 1 / 2.
 - The plain report ends with a tip pointing to `envpreflight ui` when run in a terminal with something to fix.
 
+- **Site search and AI discovery**: per-page canonical URLs, titles and descriptions; platform share cards (Open Graph for LinkedIn, Facebook, WhatsApp and Slack, a separate X card, plus LinkedIn, square, Instagram and story sizes on the new `/press` page); schema.org data (SoftwareApplication, Person, WebSite, FAQPage, TechArticle, ProfilePage, breadcrumbs); a home page FAQ; six how-to guides under `/guides`; `/llms.txt` and a generated `/llms-full.txt`; a fuller sitemap. Package manifests now point to the site.
+
 ### Fixed
 - `init`, `undo` and `ui` now honour their own `--cwd`; before, the root command took the option and they ran in the current folder.
 

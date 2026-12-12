@@ -44,5 +44,24 @@
     "dist",
     "README.md",
     "LICENSE"
+  ],
+  "homepage": "https://envpreflight.poorvithmp.com",
+  "bugs": {
+    "url": "https://github.com/poorvith-mp/envpreflight/issues"
+  },
+  "keywords": [
+    "envpreflight",
+    "preflight",
+    "dev-environment",
+    "environment-check",
+    "doctor",
+    "dotenv",
+    "env",
+    "nvmrc",
+    "port",
+    "docker",
+    "onboarding",
+    "developer-tools",
+    "cli"
   ]
 }

@@ -1,3 +1,5 @@
+# Search engines and AI assistants are welcome to read and cite every page.
+# Plain-text summaries for language models: /llms.txt and /llms-full.txt
 User-agent: *
 Allow: /
 
