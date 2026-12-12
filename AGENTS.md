@@ -41,7 +41,9 @@ pnpm monorepo (`pnpm-workspace.yaml`).
 - **Monorepos:** workspace discovery is on by default; `--no-workspaces` scans the root only. Fixtures cover npm and pnpm workspaces.
 - **Package versions:** core, cli and mcp are 1.1.0; the VS Code extension is 1.0.0. Bump them together when the core changes.
 - **`worker/site-kit.js` is a verbatim copy** of `site-kit/site-kit.js` in the admin repo. Don't edit it here; change it in the admin and copy it over (`npm run kit:check` there compares).
-- **Editable site text:** `data-cms` keys in `docs/src/app/page.tsx` must be in `docs/public/_kit/content-schema.json`, and each `default` must be exactly the text on the page today (`tests/site-worker.test.ts`). Read text with `siteText(key)` from `docs/src/site-text.ts` so hydration matches what the Worker wrote.
+- **Editable site text:** `data-cms` keys in any page under `docs/src/app/` must be in `docs/public/_kit/content-schema.json`, and each `default` must be exactly the text on the page today (`tests/site-worker.test.ts`). Read text with `siteText(key)` from `docs/src/site-text.ts` so hydration matches what the Worker wrote.
+- **`envpreflight ui` must never block automation.** It opens only when stdin and stdout are TTYs; otherwise it prints the normal report. Keep its state and drawing pure so `tui.test.ts` covers them.
+- **Site type and fonts:** use the type classes in `docs/src/app/globals.css` (`t-display`, `t-h2`, `t-h3`, `t-lede`, `t-body`) instead of one-off heading sizes; fonts come from `next/font`, so the CSP allows no font CDN.
 - **Site CSP uses script hashes,** regenerated into `worker/csp-hashes.js` by the docs build. Never add `'unsafe-inline'`; see `docs/checklists/security.md`.
 - **CI installs with `--no-frozen-lockfile`,** so a stale `pnpm-lock.yaml` won't fail CI. Commit lockfile changes yourself.
 

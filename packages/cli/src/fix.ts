@@ -150,6 +150,23 @@ async function appendFixLog(cwd: string, entry: FixLogEntry): Promise<void> {
   await fs.appendFile(logFile, JSON.stringify(entry) + '\n');
 }
 
+/** Runs one planned fix and logs it under .envpreflight/ so `undo` can revert it. Shared by --fix and the UI. */
+export async function runOneFix(
+  item: PlannedFix,
+  options: { cwd: string; executor?: FixOptions['executor'] },
+): Promise<{ exitCode: number; error?: string }> {
+  const result = await (options.executor || defaultExecute)(item.command, options.cwd);
+  await appendFixLog(options.cwd, {
+    ts: new Date().toISOString(),
+    check: item.checkId,
+    command: item.command,
+    exitCode: result.exitCode,
+    kind: item.kind,
+    undo: item.undoData,
+  });
+  return result;
+}
+
 export async function runFixes(results: CheckResult[], options: FixOptions = {}): Promise<number> {
   const plan = planFixes(results);
   if (plan.length === 0) {
@@ -225,16 +242,7 @@ export async function runFixes(results: CheckResult[], options: FixOptions = {})
 
   for (const item of itemsToRun) {
     console.log(pc.dim(`\nRunning [${item.index}/${plan.length}]: ${item.command}...`));
-    const result = await executor(item.command, cwd);
-    const logEntry: FixLogEntry = {
-      ts: new Date().toISOString(),
-      check: item.checkId,
-      command: item.command,
-      exitCode: result.exitCode,
-      kind: item.kind,
-      undo: item.undoData,
-    };
-    await appendFixLog(cwd, logEntry);
+    const result = await runOneFix(item, { cwd, executor });
 
     if (result.exitCode === 0) {
       console.log(pc.green(`✓ Fix succeeded: ${item.label}`));

@@ -80,6 +80,7 @@ Ports
 | Command | Description |
 | :--- | :--- |
 | `envpreflight [options]` | Run pre-flight checks against project (default command) |
+| `envpreflight ui` | Interactive terminal UI: browse checks, see details, run fixes one at a time (next release) |
 | `envpreflight init [--force]` | Initialize a `.envpreflightrc.json` configuration file |
 | `envpreflight undo` | Undo non-destructive changes from the last `--fix` run |
 

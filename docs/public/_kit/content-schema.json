@@ -5,50 +5,517 @@
       "id": "pages",
       "title": "Page titles",
       "fields": [
-        { "key": "page:/:title", "label": "Home page title", "type": "text", "max": 70, "default": "envpreflight — Zero-config dev environment health checker" },
-        { "key": "page:/:description", "label": "Home page description", "type": "long", "max": 200, "default": "Check your machine can actually run this project — before you waste a day finding out it cannot. Zero network calls, key privacy guarantee, sub-3s runtime." }
+        {
+          "key": "page:/:title",
+          "label": "Home page title",
+          "type": "text",
+          "max": 70,
+          "default": "envpreflight: check your machine can run this repo"
+        },
+        {
+          "key": "page:/:description",
+          "label": "Home page description",
+          "type": "long",
+          "max": 200,
+          "default": "One command checks runtimes, services, Docker, ports and .env keys against the manifests in your repo. Runs locally in under 3 seconds with zero network calls."
+        },
+        {
+          "key": "page:/docs:title",
+          "label": "Docs page title",
+          "type": "text",
+          "max": 70,
+          "default": "Docs: envpreflight"
+        },
+        {
+          "key": "page:/privacy:title",
+          "label": "Privacy page title",
+          "type": "text",
+          "max": 70,
+          "default": "Privacy and legal: envpreflight"
+        },
+        {
+          "key": "page:/about:title",
+          "label": "About page title",
+          "type": "text",
+          "max": 70,
+          "default": "About: envpreflight"
+        }
       ]
     },
     {
       "id": "hero",
       "title": "Landing hero",
       "fields": [
-        { "key": "hero.badge", "label": "Badge", "type": "text", "max": 60, "default": "One command · Zero config · 0.8s runtime" },
-        { "key": "hero.title", "label": "Heading", "type": "text", "max": 80, "default": "Check your machine can actually run this project." },
-        { "key": "hero.intro", "label": "Intro", "type": "long", "max": 300, "default": "Before you waste a day finding out it cannot. envpreflight reads the manifests already in your repo and checks your local runtimes, services, Docker, ports, and environment keys in under 3 seconds." },
-        { "key": "hero.cta", "label": "Button label", "type": "text", "max": 30, "default": "Explore 3 Surfaces" }
+        {
+          "key": "hero.badge",
+          "label": "Badge",
+          "type": "text",
+          "max": 60,
+          "default": "Open source · Zero config · Runs offline"
+        },
+        {
+          "key": "hero.title",
+          "label": "Heading (plain text once edited)",
+          "type": "text",
+          "max": 90,
+          "default": "Catch the broken setup before it eats your afternoon."
+        },
+        {
+          "key": "hero.intro",
+          "label": "Intro",
+          "type": "long",
+          "max": 300,
+          "default": "envpreflight reads the manifests already in your repo and checks your runtimes, services, Docker, ports and .env keys. One command, under 3 seconds, and nothing leaves your machine."
+        },
+        {
+          "key": "hero.cta",
+          "label": "Button label",
+          "type": "text",
+          "max": 30,
+          "default": "See the three surfaces"
+        }
       ]
     },
     {
       "id": "features",
-      "title": "Features",
+      "title": "Checks",
       "fields": [
-        { "key": "features.title", "label": "Section heading", "type": "text", "max": 60, "default": "Engineered for High-Velocity Devs" },
-        { "key": "features.intro", "label": "Section intro", "type": "long", "max": 200, "default": "Every check runs locally with zero configuration and uncompromising privacy." },
-        { "key": "features.1.title", "label": "Feature 1 title", "type": "text", "max": 50, "default": "Automatic Manifest Detection" },
-        { "key": "features.1.body", "label": "Feature 1 text (plain text once edited)", "type": "long", "max": 300, "default": "Reads .nvmrc, package.json, pyproject.toml, go.mod, rust-toolchain.toml, and docker-compose.yml. Runs only the checks your repo justifies." },
-        { "key": "features.2.title", "label": "Feature 2 title", "type": "text", "max": 50, "default": "Zero Value Leakage" },
-        { "key": "features.2.body", "label": "Feature 2 text (plain text once edited)", "type": "long", "max": 300, "default": "Compares key diffs between .env.example and .env. Never parses, reads, logs, or transmits secret values. Complete privacy by design." },
-        { "key": "features.3.title", "label": "Feature 3 title", "type": "text", "max": 50, "default": "Native Socket Probing" },
-        { "key": "features.3.body", "label": "Feature 3 text", "type": "long", "max": 300, "default": "Probes port availability and database services (Postgres, Redis, MySQL, Mongo) with Node standard library sockets. Zero bloated dependencies." }
+        {
+          "key": "features.title",
+          "label": "Section heading",
+          "type": "text",
+          "max": 60,
+          "default": "Every check your repo already asks for"
+        },
+        {
+          "key": "features.intro",
+          "label": "Section intro",
+          "type": "long",
+          "max": 200,
+          "default": "No config file to write. envpreflight runs only the checks your manifests justify."
+        },
+        {
+          "key": "features.1.title",
+          "label": "Check 1 title",
+          "type": "text",
+          "max": 50,
+          "default": "Runtime versions"
+        },
+        {
+          "key": "features.1.body",
+          "label": "Check 1 text (plain text once edited)",
+          "type": "long",
+          "max": 300,
+          "default": "Node, Python, Go and Rust against .nvmrc, package.json engines, pyproject.toml, go.mod, rust-toolchain, .tool-versions and mise.toml."
+        },
+        {
+          "key": "features.2.title",
+          "label": "Check 2 title",
+          "type": "text",
+          "max": 50,
+          "default": "Zero values read"
+        },
+        {
+          "key": "features.2.body",
+          "label": "Check 2 text (plain text once edited)",
+          "type": "long",
+          "max": 300,
+          "default": "Compares key names in .env.example and .env. Secret values are never read, logged, stored or sent."
+        },
+        {
+          "key": "features.3.title",
+          "label": "Check 3 title",
+          "type": "text",
+          "max": 50,
+          "default": "Native socket probes"
+        },
+        {
+          "key": "features.3.body",
+          "label": "Check 3 text",
+          "type": "long",
+          "max": 300,
+          "default": "Checks Postgres, Redis, MySQL and MongoDB are listening, using Node's own sockets. No extra dependencies."
+        },
+        {
+          "key": "features.4.title",
+          "label": "Check 4 title",
+          "type": "text",
+          "max": 50,
+          "default": "Docker and compose"
+        },
+        {
+          "key": "features.4.body",
+          "label": "Check 4 text",
+          "type": "long",
+          "max": 300,
+          "default": "Is the daemon up, and is every service in docker-compose.yml running? A crashed container shows up before your app does."
+        },
+        {
+          "key": "features.5.title",
+          "label": "Check 5 title",
+          "type": "text",
+          "max": 50,
+          "default": "Ports already taken"
+        },
+        {
+          "key": "features.5.body",
+          "label": "Check 5 text",
+          "type": "long",
+          "max": 300,
+          "default": "Finds the process holding the port your app needs and gives the kill or Stop-Process command for your OS."
+        },
+        {
+          "key": "features.6.title",
+          "label": "Check 6 title",
+          "type": "text",
+          "max": 50,
+          "default": "Monorepo aware"
+        },
+        {
+          "key": "features.6.body",
+          "label": "Check 6 text",
+          "type": "long",
+          "max": 300,
+          "default": "Finds npm and pnpm workspaces and checks each package on its own. Use --no-workspaces to scan the root only."
+        }
+      ]
+    },
+    {
+      "id": "how",
+      "title": "How it works",
+      "fields": [
+        {
+          "key": "how.title",
+          "label": "Section heading",
+          "type": "text",
+          "max": 60,
+          "default": "How it works"
+        },
+        {
+          "key": "how.intro",
+          "label": "Section intro",
+          "type": "long",
+          "max": 200,
+          "default": "Three steps, all on your machine."
+        },
+        {
+          "key": "how.1.title",
+          "label": "Step 1 title",
+          "type": "text",
+          "max": 30,
+          "default": "Detect"
+        },
+        {
+          "key": "how.1.body",
+          "label": "Step 1 text",
+          "type": "long",
+          "max": 300,
+          "default": "Reads the manifests in your repo to work out what the project needs."
+        },
+        {
+          "key": "how.2.title",
+          "label": "Step 2 title",
+          "type": "text",
+          "max": 30,
+          "default": "Check"
+        },
+        {
+          "key": "how.2.body",
+          "label": "Step 2 text",
+          "type": "long",
+          "max": 300,
+          "default": "Probes local runtimes, sockets, Docker and .env keys. Done in under 3 seconds."
+        },
+        {
+          "key": "how.3.title",
+          "label": "Step 3 title",
+          "type": "text",
+          "max": 30,
+          "default": "Fix"
+        },
+        {
+          "key": "how.3.body",
+          "label": "Step 3 text",
+          "type": "long",
+          "max": 300,
+          "default": "Prints a fix for each failure. --fix runs them after you confirm, and undo reverts the reversible ones."
+        }
+      ]
+    },
+    {
+      "id": "rules",
+      "title": "Why use it",
+      "fields": [
+        {
+          "key": "rules.title",
+          "label": "Section heading",
+          "type": "text",
+          "max": 60,
+          "default": "Why it belongs in your repo"
+        },
+        {
+          "key": "rules.intro",
+          "label": "Section intro",
+          "type": "long",
+          "max": 200,
+          "default": "A new teammate, a CI runner and an AI agent all hit the same setup bugs. envpreflight tells all three the same thing."
+        },
+        {
+          "key": "rules.1.title",
+          "label": "Rule 1 title",
+          "type": "text",
+          "max": 40,
+          "default": "Keys only"
+        },
+        {
+          "key": "rules.1.body",
+          "label": "Rule 1 text",
+          "type": "long",
+          "max": 300,
+          "default": "Secret values never leave .env. Not in the report, not in JSON, not over MCP."
+        },
+        {
+          "key": "rules.2.title",
+          "label": "Rule 2 title",
+          "type": "text",
+          "max": 40,
+          "default": "No network calls"
+        },
+        {
+          "key": "rules.2.body",
+          "label": "Rule 2 text",
+          "type": "long",
+          "max": 300,
+          "default": "No telemetry, no analytics, no registry lookups. It works on a plane."
+        },
+        {
+          "key": "rules.3.title",
+          "label": "Rule 3 title",
+          "type": "text",
+          "max": 40,
+          "default": "Fixes shown first"
+        },
+        {
+          "key": "rules.3.body",
+          "label": "Rule 3 text",
+          "type": "long",
+          "max": 300,
+          "default": "Nothing runs without a preview. Killing a process always asks a human."
+        },
+        {
+          "key": "rules.4.title",
+          "label": "Rule 4 title",
+          "type": "text",
+          "max": 40,
+          "default": "Exit codes you can trust"
+        },
+        {
+          "key": "rules.4.body",
+          "label": "Rule 4 text",
+          "type": "long",
+          "max": 300,
+          "default": "0 means pass, 1 a blocking failure, 2 warnings only. Safe for CI and git hooks."
+        }
       ]
     },
     {
       "id": "install",
-      "title": "Install and quick start",
+      "title": "Surfaces and CI",
       "fields": [
-        { "key": "surfaces.title", "label": "Section heading", "type": "text", "max": 60, "default": "Three Surfaces · One Core" },
-        { "key": "surfaces.intro", "label": "Section intro", "type": "long", "max": 200, "default": "Use envpreflight from the terminal, inside your editor, or connected to AI agents." },
-        { "key": "install.cli.intro", "label": "CLI intro", "type": "long", "max": 200, "default": "Run in any repository root without installation or install globally:" },
-        { "key": "install.vscode.intro", "label": "VS Code intro", "type": "long", "max": 300, "default": "Silent background checks on workspace open. Aggregate status in the status bar (green/amber/red) and interactive side panel with “Run in terminal” fix triggers." },
-        { "key": "install.mcp.intro", "label": "MCP intro (plain text once edited)", "type": "long", "max": 300, "default": "Equips Claude Code, Cursor, and Windsurf with the envpreflight_check tool so AI assistants can diagnose setup bottlenecks accurately." }
+        {
+          "key": "surfaces.title",
+          "label": "Section heading",
+          "type": "text",
+          "max": 60,
+          "default": "Three surfaces, one core"
+        },
+        {
+          "key": "surfaces.intro",
+          "label": "Section intro",
+          "type": "long",
+          "max": 200,
+          "default": "The same checks give the same result in your terminal, your editor and your AI agent."
+        },
+        {
+          "key": "install.cli.intro",
+          "label": "CLI intro",
+          "type": "long",
+          "max": 200,
+          "default": "Run it in any repo root with no install, or install it once:"
+        },
+        {
+          "key": "install.vscode.intro",
+          "label": "VS Code intro",
+          "type": "long",
+          "max": 300,
+          "default": "Checks run quietly when you open a workspace. The status bar turns green, amber or red, and the report panel has a Run in terminal button for each fix."
+        },
+        {
+          "key": "install.mcp.intro",
+          "label": "MCP intro (plain text once edited)",
+          "type": "long",
+          "max": 300,
+          "default": "Gives Claude Code, Cursor and Windsurf the envpreflight_check tool, so your agent reads the real state of your machine instead of guessing."
+        },
+        {
+          "key": "ci.title",
+          "label": "CI heading",
+          "type": "text",
+          "max": 60,
+          "default": "Make it part of the repo"
+        },
+        {
+          "key": "ci.intro",
+          "label": "CI intro",
+          "type": "long",
+          "max": 200,
+          "default": "Add a script so every clone can check itself, and run the same checks on your CI runner."
+        },
+        {
+          "key": "cta.title",
+          "label": "Closing heading",
+          "type": "text",
+          "max": 60,
+          "default": "Run it on the repo you're stuck on."
+        },
+        {
+          "key": "cta.body",
+          "label": "Closing text",
+          "type": "long",
+          "max": 200,
+          "default": "No account, no config, nothing to sign up for."
+        }
+      ]
+    },
+    {
+      "id": "about",
+      "title": "About page",
+      "fields": [
+        {
+          "key": "about.badge",
+          "label": "Badge",
+          "type": "text",
+          "max": 40,
+          "default": "B.Tech CSE student"
+        },
+        {
+          "key": "about.location",
+          "label": "Location",
+          "type": "text",
+          "max": 40,
+          "default": "Bengaluru, India"
+        },
+        {
+          "key": "about.bio",
+          "label": "Bio",
+          "type": "long",
+          "max": 240,
+          "default": "I'm a computer science student in Bengaluru. I build small tools that catch problems before they get expensive. envpreflight is one of them."
+        },
+        {
+          "key": "about.story.title",
+          "label": "Story heading",
+          "type": "text",
+          "max": 60,
+          "default": "Why I built this"
+        },
+        {
+          "key": "about.story.p1",
+          "label": "Story paragraph 1",
+          "type": "long",
+          "max": 400,
+          "default": "You clone a repo, run the install, start the dev server and it falls over. Wrong Node version. Redis isn't running. Something's already sitting on port 3000. A key from .env.example never made it into .env."
+        },
+        {
+          "key": "about.story.p2",
+          "label": "Story paragraph 2",
+          "type": "long",
+          "max": 400,
+          "default": "None of that is a bug in the code. It's your machine not matching what the repo expects, and the repo already says what it expects. It's right there in .nvmrc, pyproject.toml, docker-compose.yml and .env.example. envpreflight reads those files and checks your machine against them in one command."
+        },
+        {
+          "key": "about.story.p3",
+          "label": "Story paragraph 3",
+          "type": "long",
+          "max": 400,
+          "default": "It won't catch everything. A runtime pinned in a file it doesn't read yet can slip past. If it misses something in your repo, open an issue and I'll add it."
+        },
+        {
+          "key": "about.rules.title",
+          "label": "Rules heading",
+          "type": "text",
+          "max": 60,
+          "default": "The rules it follows"
+        },
+        {
+          "key": "about.rule1.title",
+          "label": "Rule 1 title",
+          "type": "text",
+          "max": 40,
+          "default": "Useful before impressive"
+        },
+        {
+          "key": "about.rule1.body",
+          "label": "Rule 1 text",
+          "type": "long",
+          "max": 240,
+          "default": "One job, done honestly: tell you why the repo won't run on your machine and how to fix it."
+        },
+        {
+          "key": "about.rule2.title",
+          "label": "Rule 2 title",
+          "type": "text",
+          "max": 40,
+          "default": "Local first"
+        },
+        {
+          "key": "about.rule2.body",
+          "label": "Rule 2 text",
+          "type": "long",
+          "max": 240,
+          "default": "Everything runs on your machine. No account, no telemetry, and your secret values never get read."
+        },
+        {
+          "key": "about.rule3.title",
+          "label": "Rule 3 title",
+          "type": "text",
+          "max": 40,
+          "default": "Easy to check"
+        },
+        {
+          "key": "about.rule3.body",
+          "label": "Rule 3 text",
+          "type": "long",
+          "max": 240,
+          "default": "It's MIT licensed and every check lives in the repo with its tests, so you can see exactly what it looks at."
+        },
+        {
+          "key": "about.cta.title",
+          "label": "Closing heading",
+          "type": "text",
+          "max": 60,
+          "default": "Found a check that's wrong or missing?"
+        },
+        {
+          "key": "about.cta.body",
+          "label": "Closing text",
+          "type": "long",
+          "max": 200,
+          "default": "Open an issue with a small example repo. Please leave real secrets out of it."
+        }
       ]
     },
     {
       "id": "footer",
       "title": "Footer",
       "fields": [
-        { "key": "footer.text", "label": "Footer line", "type": "text", "max": 120, "default": "© 2026 envpreflight. MIT License. Fast, offline, private." }
+        {
+          "key": "footer.text",
+          "label": "Footer line",
+          "type": "text",
+          "max": 120,
+          "default": "© 2026 envpreflight. MIT License. Fast, offline, private."
+        }
       ]
     }
   ]

@@ -2,6 +2,8 @@
 
 One line each, newest first.
 
+- **2026-12-12** · Site redesign on branch `feat/site-redesign`: Tailwind v4 + shadcn/ui primitives (written into `docs/src/components/ui`) + Hugeicons replace plain CSS and lucide. Theme follows the OS; a manual pick lives in the visitor's localStorage only (`envpreflight-theme`). Browser scrollbar hidden (a scroll-progress line replaces it) and a custom right-click menu replaces the browser one. Orbit hero rebuilt in CSS from the 21st.dev "Orbit Hero" idea (no 21st install). Site commands corrected to `npx @envpreflight/cli` and `poorvith.envpreflight-vscode`. Fonts (Geist, Geist Mono, Instrument Serif) are self-hosted with `next/font`, so the CSP no longer allows Google Fonts; one type scale (`t-display`, `t-h2`, `t-h3`, `t-lede`, `t-body` in `globals.css`) is used on every page.
+
 - **2026-12-05** · Repo adopts the workspace repo standard: `AGENTS.md` is the single source of rules; `CLAUDE.md` and `GEMINI.md` point to it.
 - **2026-11-29** · Planned (not built): a closed-source "pre-push secret firewall" with a free tier and a Pro subscription. Today's code is local-only with no accounts; see `backlog/`.
 - **Standing** · Keys only: secret values are never read out.

@@ -10,9 +10,7 @@ const kit = createSiteKit({
   csp: {
     // Next.js static export bootstrap scripts, allowed by hash (regenerated on every docs build).
     script: inlineScripts,
-    // globals.css imports Inter and JetBrains Mono from Google Fonts.
-    style: ['https://fonts.googleapis.com'],
-    font: ['https://fonts.gstatic.com'],
+    // Fonts are self-hosted by next/font at build time, so no third-party style or font origins.
   },
 });
 
