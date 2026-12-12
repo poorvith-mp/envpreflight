@@ -10,6 +10,3 @@ CI runs `pnpm install --no-frozen-lockfile`, so lockfile drift passes silently. 
 
 ## Unused fixture outputs
 `fixtures/with-secrets/out.json` and `out.txt` aren't referenced by any test. Check what they are (likely saved run output) and delete them if unused.
-
-## Version mismatch
-The VS Code extension is 1.0.0 while core, cli and mcp are 1.1.0. Decide whether the extension follows the same version.

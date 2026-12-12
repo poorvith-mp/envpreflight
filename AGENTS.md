@@ -1,6 +1,6 @@
 # envpreflight
 
-Pre-flight checks for a developer's machine: right runtime versions, services running, Docker up, `.env` keys present, ports free. One core library with three surfaces: a CLI (`envpreflight`), a VS Code extension and an MCP server (`envpreflight_check`). Runs fully local. Site: `envpreflight.poorvithmp.com`.
+Pre-flight checks for a developer's machine: right runtime versions, services running, Docker up, `.env` keys present, ports free. One core library with two surfaces: a CLI (`envpreflight`) and an MCP server (`envpreflight_check`). Runs fully local. Site: `envpreflight.poorvithmp.com`.
 
 This file is the single source of repo rules for every agent (Antigravity, Gemini, Codex, Claude). `CLAUDE.md` and `GEMINI.md` only point here. Before a non-trivial task, read `docs/overview/architecture.md` and `CONTEXT.md`. Contributor rules: `CONTRIBUTING.md`. Workspace rules (engineer mode, explain before merge) still apply: `../../engineering-system/README.md`.
 
@@ -13,7 +13,6 @@ pnpm monorepo (`pnpm-workspace.yaml`).
 | `packages/core/` | `@envpreflight/core`: detection and checks (`checks/runtime`, `services`, `docker`, `envvars`, `ports`), manifests, workspaces, config. Pure logic |
 | `packages/cli/` | `@envpreflight/cli`: commander CLI, terminal/JSON/GitHub renderer, `init`, `--fix`, `undo` |
 | `packages/mcp/` | `@envpreflight/mcp`: MCP server with the `envpreflight_check` tool |
-| `packages/vscode/` | `envpreflight-vscode`: status bar item and report panel |
 | `docs/` | Two things: the Next.js static site (`docs/src/app`, exported to `docs/out`) and the repo docs (`docs/overview/`, `docs/checklists/`, `docs/TESTING.md`) |
 | `worker/` | The site Worker: `index.js` serves `docs/out` through the shared site kit (`site-kit.js`, copied from the admin repo) |
 | `fixtures/` | Sample projects the tests run against (mise, tool-versions, npm and pnpm monorepos, fake secrets) |
@@ -24,7 +23,7 @@ pnpm monorepo (`pnpm-workspace.yaml`).
 
 1. **Never read out a secret value.** `.env` and `.env.example` are parsed for key names only. No value is stored, printed, logged, returned by MCP or written to a report (`packages/core/tests/security-privacy.test.ts`). The one exception: `--fix` may write a value the fix itself proposes (from `.env.example`) into `.env`.
 2. **No network calls.** No telemetry, analytics or registry lookups. Checks only touch the local machine (local ports, local Docker).
-3. **Core stays pure.** `packages/core` has no UI dependencies and never writes to stdout; surfaces render its results. All three surfaces use the same core result, so a check behaves the same everywhere.
+3. **Core stays pure.** `packages/core` has no UI dependencies and never writes to stdout; surfaces render its results. Both surfaces use the same core result, so a check behaves the same everywhere.
 4. **Fixes are shown before they run.** `--fix` prompts; `--dry-run` only prints; `--yes` auto-confirms every fix except killing a process, which still asks (and is skipped without a terminal). Reversible changes are logged under `.envpreflight/` so `undo` can revert them.
 5. **Exit codes are a contract:** `0` pass, `1` blocking failure, `2` warnings only. CI and hooks depend on them.
 6. **External commands go through injectable executors** (Docker, runtime version probes) with timeouts, so tests never need the real tools.
@@ -39,7 +38,7 @@ pnpm monorepo (`pnpm-workspace.yaml`).
 - **`fixtures/with-secrets/.env` is a fake test file,** committed on purpose. Don't "clean it up", and never put a real secret in a fixture. `.gitleaks.toml` allowlists build folders only.
 - **Windows matters:** port checks and fix commands differ (`Stop-Process` vs `kill`; see `ports.win.test.ts`). Test both paths.
 - **Monorepos:** workspace discovery is on by default; `--no-workspaces` scans the root only. Fixtures cover npm and pnpm workspaces.
-- **Package versions:** core, cli and mcp are 1.1.0; the VS Code extension is 1.0.0. Bump them together when the core changes.
+- **Package versions:** core, cli and mcp are 1.1.0. Bump them together when the core changes.
 - **`worker/site-kit.js` is a verbatim copy** of `site-kit/site-kit.js` in the admin repo. Don't edit it here; change it in the admin and copy it over (`npm run kit:check` there compares).
 - **Editable site text:** `data-cms` keys in any page under `docs/src/app/` must be in `docs/public/_kit/content-schema.json`, and each `default` must be exactly the text on the page today (`tests/site-worker.test.ts`). Read text with `siteText(key)` from `docs/src/site-text.ts` so hydration matches what the Worker wrote.
 - **`envpreflight ui` must never block automation.** It opens only when stdin and stdout are TTYs; otherwise it prints the normal report. Keep its state and drawing pure so `tui.test.ts` covers them.
@@ -65,4 +64,4 @@ pnpm monorepo (`pnpm-workspace.yaml`).
 - `pnpm install`, then `pnpm run build` (all packages) and `pnpm test` (Vitest).
 - `node packages/cli/dist/bin.js --cwd fixtures/monorepo-pnpm`: run the built CLI on a fixture.
 - `pnpm --filter docs dev`: the site locally.
-- `pnpm run deploy:site`: deploy the site (Wrangler). npm and VS Code Marketplace publishing: only when Poorvith asks.
+- `pnpm run deploy:site`: deploy the site (Wrangler). npm publishing: only when Poorvith asks.

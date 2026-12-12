@@ -14,7 +14,6 @@ import {
   PlugSocketIcon,
   ServerStack01Icon,
   ShieldKeyIcon,
-  VisualStudioCodeIcon,
   WifiDisconnected01Icon,
   CodeIcon,
 } from '@hugeicons/core-free-icons';
@@ -25,7 +24,7 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { CodeBlock, CopyCommand, ExitCode } from '@/components/code';
 import { FaqSection } from '@/components/faq';
-import { ACTION_REPO, REPO, RUN_CMD, VSCODE_ID } from '@/lib/site';
+import { ACTION_REPO, REPO, RUN_CMD } from '@/lib/site';
 
 const CHECKS: { n: number; icon: IconSvgElement; rich?: ReactNode }[] = [
   {
@@ -59,10 +58,9 @@ const RULES = [
   { n: 4, icon: CheckmarkCircle02Icon },
 ];
 
-type Surface = 'cli' | 'vscode' | 'mcp';
+type Surface = 'cli' | 'mcp';
 const SURFACES: { id: Surface; label: string; short: string; icon: IconSvgElement }[] = [
   { id: 'cli', label: 'CLI', short: 'CLI', icon: CommandLineIcon },
-  { id: 'vscode', label: 'VS Code', short: 'VS Code', icon: VisualStudioCodeIcon },
   { id: 'mcp', label: 'MCP server', short: 'MCP', icon: AiChat02Icon },
 ];
 
@@ -165,7 +163,7 @@ export default function HomePage() {
       {/* Surfaces */}
       <Section id="surfaces" titleKey="surfaces.title" introKey="surfaces.intro">
         <div className="mx-auto max-w-4xl">
-          <div role="tablist" aria-label="Surfaces" className="mx-auto mb-6 grid max-w-xl grid-cols-3 gap-1 rounded-full border border-border bg-muted/60 p-1">
+          <div role="tablist" aria-label="Surfaces" className="mx-auto mb-6 grid max-w-sm grid-cols-2 gap-1 rounded-full border border-border bg-muted/60 p-1">
             {SURFACES.map((s) => (
               <button
                 key={s.id}
@@ -195,14 +193,6 @@ export default function HomePage() {
                 <p className="text-sm text-muted-foreground">
                   Flags include <code>--json</code>, <code>--format github</code>, <code>--fix</code>, <code>--dry-run</code>, <code>--only</code>, <code>--skip</code> and <code>--quiet</code>. See the <a className="underline underline-offset-4" href="/docs">docs</a>.
                 </p>
-              </SurfacePanel>
-            )}
-            {surface === 'vscode' && (
-              <SurfacePanel icon={VisualStudioCodeIcon} title="VS Code extension">
-                <p className="text-muted-foreground" data-cms="install.vscode.intro">
-                  {siteText('install.vscode.intro')}
-                </p>
-                <CodeBlock code={`code --install-extension ${VSCODE_ID}`} />
               </SurfacePanel>
             )}
             {surface === 'mcp' && (

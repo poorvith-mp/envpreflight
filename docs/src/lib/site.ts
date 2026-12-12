@@ -3,7 +3,6 @@ export const REPO = 'https://github.com/poorvith-mp/envpreflight';
 export const ACTION_REPO = 'https://github.com/poorvith-mp/envpreflight-action';
 export const NPM = 'https://www.npmjs.com/package/@envpreflight/cli';
 export const RUN_CMD = 'npx @envpreflight/cli';
-export const VSCODE_ID = 'poorvith.envpreflight-vscode';
 export const AUTHOR = {
   name: 'Poorvith M P',
   site: 'https://poorvithmp.com',

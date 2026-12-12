@@ -43,7 +43,6 @@ export const metadata: Metadata = {
     'local development setup',
     'cli',
     'mcp server',
-    'vscode extension',
     'Poorvith M P',
   ],
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } },

@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Site search and AI discovery**: per-page canonical URLs, titles and descriptions; platform share cards (Open Graph for LinkedIn, Facebook, WhatsApp and Slack, a separate X card, plus LinkedIn, square, Instagram and story sizes on the new `/press` page); schema.org data (SoftwareApplication, Person, WebSite, FAQPage, TechArticle, ProfilePage, breadcrumbs); a home page FAQ; six how-to guides under `/guides`; `/llms.txt` and a generated `/llms-full.txt`; a fuller sitemap. Package manifests now point to the site.
 
+### Removed
+- **VS Code extension**: `envpreflight-vscode` was never published to the Marketplace, so it is removed from the repo and the site. Use the CLI or the MCP server.
+
 ### Fixed
 - `init`, `undo` and `ui` now honour their own `--cwd`; before, the root command took the option and they ran in the current folder.
 

@@ -72,7 +72,7 @@
           "label": "Button label",
           "type": "text",
           "max": 30,
-          "default": "See the three surfaces"
+          "default": "See both surfaces"
         }
       ]
     },
@@ -327,14 +327,14 @@
           "label": "Section heading",
           "type": "text",
           "max": 60,
-          "default": "Three surfaces, one core"
+          "default": "Two surfaces, one core"
         },
         {
           "key": "surfaces.intro",
           "label": "Section intro",
           "type": "long",
           "max": 200,
-          "default": "The same checks give the same result in your terminal, your editor and your AI agent."
+          "default": "The same checks give the same result in your terminal and in your AI agent."
         },
         {
           "key": "install.cli.intro",
@@ -342,13 +342,6 @@
           "type": "long",
           "max": 200,
           "default": "Run it in any repo root with no install, or install it once:"
-        },
-        {
-          "key": "install.vscode.intro",
-          "label": "VS Code intro",
-          "type": "long",
-          "max": 300,
-          "default": "Checks run quietly when you open a workspace. The status bar turns green, amber or red, and the report panel has a Run in terminal button for each fix."
         },
         {
           "key": "install.mcp.intro",

@@ -16,7 +16,7 @@ export type Card = 'home' | 'docs' | 'about' | 'privacy';
 const CARD_ALT: Record<Card, string> = {
   home: 'Can your machine run this repo? envpreflight checks Node.js, PostgreSQL, Redis and .env keys.',
   docs: 'Run your first preflight check with npx @envpreflight/cli.',
-  about: 'Who built envpreflight? Poorvith M P: CLI on npm, VS Code extension and a local MCP server.',
+  about: 'Who built envpreflight? Poorvith M P: CLI on npm and a local MCP server.',
   privacy: 'What stays on your machine? .env key names only, no telemetry, no remote calls.',
 };
 
@@ -96,7 +96,7 @@ export const software = {
     'Finds the process holding a needed port',
     'Suggested fixes with --fix, confirmation before each one, and undo',
     'Exit codes 0, 1 and 2 for CI and git hooks; JSON and GitHub annotation output',
-    'VS Code extension and MCP server for AI coding agents',
+    'MCP server for AI coding agents',
   ],
   author: { '@id': PERSON_ID },
   creator: { '@id': PERSON_ID },

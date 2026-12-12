@@ -40,7 +40,7 @@
 
 **Executor.** An injectable function that runs an outside command (Docker, version probes) with a timeout.
 
-**Surface.** CLI, VS Code extension or MCP server.
+**Surface.** CLI or MCP server.
 
 **Interactive UI.** `envpreflight ui`: the full-screen, keyboard-driven view of a report inside the terminal, with one-at-a-time fixes.
 - Lives in: `packages/cli/src/tui.ts`.

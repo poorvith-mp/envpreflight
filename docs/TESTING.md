@@ -10,7 +10,6 @@ State on 2026-12-05: 21 files, 94 tests, all pass.
 | `packages/core/src/*.test.ts` | config, workspaces, tool-versions, Windows ports |
 | `packages/cli/` | CLI runs, renderers (terminal, GitHub), init, fix, undo |
 | `packages/mcp/tests/` | MCP tool |
-| `packages/vscode/tests/` | Extension activation and panel |
 | `tests/` | Brand assets |
 
 ## Rules

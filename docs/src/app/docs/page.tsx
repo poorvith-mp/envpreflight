@@ -14,14 +14,13 @@ import {
   Settings02Icon,
   Shield01Icon,
   Undo02Icon,
-  VisualStudioCodeIcon,
   Wrench01Icon,
 } from '@hugeicons/core-free-icons';
 import { DocSection, DocTable, PageHeader, Toc } from '@/components/page-parts';
 import { CodeBlock, TerminalReport, TuiPreview } from '@/components/code';
 import { IconTile } from '@/components/icon';
 import { siteText } from '../../site-text';
-import { RUN_CMD, VSCODE_ID } from '@/lib/site';
+import { RUN_CMD } from '@/lib/site';
 import { BASE, DOCS_UPDATED, FIRST_RELEASE, PERSON_ID, SOFTWARE_ID, breadcrumbs, graph, pageMeta } from '@/lib/seo';
 import { JsonLd } from '@/components/json-ld';
 
@@ -30,7 +29,7 @@ export const metadata: Metadata = pageMeta({
   card: 'docs',
   title: 'envpreflight docs: checks, commands, config and CI',
   description:
-    'How envpreflight works: every check, command and flag, the config file, fixes and undo, monorepos, exit codes for CI, the VS Code extension and the MCP server.',
+    'How envpreflight works: every check, command and flag, the config file, fixes and undo, monorepos, exit codes for CI and the MCP server.',
 });
 
 const TOC = [
@@ -43,7 +42,6 @@ const TOC = [
   { id: 'fix', label: 'Fixes and undo' },
   { id: 'workspaces', label: 'Monorepos' },
   { id: 'ci', label: 'Exit codes and CI' },
-  { id: 'vscode', label: 'VS Code' },
   { id: 'mcp', label: 'MCP server' },
   { id: 'privacy', label: 'Privacy' },
 ];
@@ -215,11 +213,6 @@ export default function DocsPage() {
             <CodeBlock code={`- name: Preflight the runner\n  uses: poorvith-mp/envpreflight-action@v1\n  with:\n    version: '1.1'\n    skip: 'ports,docker'`} />
           </DocSection>
 
-          <DocSection id="vscode" icon={VisualStudioCodeIcon} title="VS Code">
-            <p>{siteText('install.vscode.intro')}</p>
-            <CodeBlock code={`code --install-extension ${VSCODE_ID}`} />
-          </DocSection>
-
           <DocSection id="mcp" icon={AiChat02Icon} title="MCP server">
             <p>
               Gives Claude Code, Cursor and Windsurf the {c('envpreflight_check')} tool. Your agent gets the same result the CLI prints, so it stops guessing why the app won't start.
@@ -236,7 +229,7 @@ export default function DocsPage() {
                 <strong>No network calls.</strong> Checks touch only your machine: local ports and local Docker.
               </li>
               <li>
-                <strong>Same result everywhere.</strong> The CLI, VS Code and MCP all use one core, so a check behaves the same on every surface.
+                <strong>Same result everywhere.</strong> The CLI and the MCP server use one core, so a check behaves the same on both.
               </li>
             </ul>
             <p>

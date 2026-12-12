@@ -117,13 +117,12 @@ Ports
 
 ---
 
-## Three Surfaces, One Core
+## Two Surfaces, One Core
 
 `envpreflight` is architected as a modular monorepo:
 
 1. **CLI (`envpreflight`)**: Utilitarian terminal runner with aligned columns, distinct symbols (`✓`, `!`, `✗`, `-`, `→`), and `NO_COLOR` support.
-2. **VS Code Extension (`envpreflight-vscode`)**: Silent status bar item on launch, interactive report panel with native theme tokens and "Run in terminal" fix buttons.
-3. **MCP Server (`@envpreflight/mcp`)**: Model Context Protocol tool `envpreflight_check` for AI coding agents (Claude Code, Cursor, Windsurf).
+2. **MCP Server (`@envpreflight/mcp`)**: Model Context Protocol tool `envpreflight_check` for AI coding agents (Claude Code, Cursor, Windsurf).
 
 ### MCP Server Setup
 

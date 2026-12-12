@@ -12,7 +12,7 @@ const COLUMNS = [
     links: [
       { href: '/#checks', label: 'Checks' },
       { href: '/docs#how', label: 'How it works' },
-      { href: '/#surfaces', label: 'CLI, VS Code, MCP' },
+      { href: '/#surfaces', label: 'CLI and MCP' },
       { href: '/#ci', label: 'Use it in CI' },
       { href: '/#faq', label: 'FAQ' },
     ],

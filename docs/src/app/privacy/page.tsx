@@ -36,7 +36,7 @@ export default function PrivacyPage() {
         <Toc items={TOC} />
         <div className="min-w-0">
           <DocSection id="tool" icon={CommandLineIcon} title="The tool">
-            <p>This covers the CLI, the VS Code extension and the MCP server. They share one core and follow the same rules.</p>
+            <p>This covers the CLI and the MCP server. They share one core and follow the same rules.</p>
             <ul>
               <li>
                 <strong>No network calls.</strong> No telemetry, no analytics, no update checks, no registry lookups. Checks only probe your own machine: local ports, local Docker and the runtimes installed on it.
@@ -97,7 +97,7 @@ export default function PrivacyPage() {
                 <strong>This website.</strong> The content is for information. Commands and examples may change between versions; the README and {c('--help')} are the source of truth for your installed version.
               </li>
               <li>
-                <strong>Trademarks.</strong> Docker, Node.js, Python, Go, Rust, VS Code, GitHub, Claude, Cursor and Windsurf are trademarks of their owners. envpreflight isn&apos;t affiliated with or endorsed by them.
+                <strong>Trademarks.</strong> Docker, Node.js, Python, Go, Rust, GitHub, Claude, Cursor and Windsurf are trademarks of their owners. envpreflight isn&apos;t affiliated with or endorsed by them.
               </li>
               <li>
                 <strong>Changes.</strong> If this page changes, the date at the top changes with it and the history is public in the repo.

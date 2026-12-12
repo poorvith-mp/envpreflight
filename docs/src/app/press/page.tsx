@@ -73,7 +73,7 @@ export default function PressPage() {
                 ['License', 'MIT, free'],
                 ['Runs on', 'macOS, Linux, Windows (Node.js required)'],
                 ['Install', c(RUN_CMD)],
-                ['Surfaces', 'CLI, MCP server, GitHub Action, VS Code extension (in the repo)'],
+                ['Surfaces', 'CLI, MCP server, GitHub Action'],
                 ['Network calls', 'None. No telemetry, no analytics in the tool'],
                 ['Source', <a key="r" href={REPO}>github.com/poorvith-mp/envpreflight</a>],
                 ['npm', <a key="n" href={NPM}>@envpreflight/cli</a>],

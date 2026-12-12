@@ -35,7 +35,6 @@ Here's how to get set up and work on this repo without any friction.
 
 - `packages/core`: Pure check logic for runtimes, services, Docker, ports, and env vars. **Must have zero UI dependencies and never write to stdout directly.**
 - `packages/cli`: The commander CLI and terminal renderer.
-- `packages/vscode`: The VS Code extension.
 - `packages/mcp`: The Model Context Protocol server for AI coding agents.
 - `docs`: Next.js static documentation site.
 

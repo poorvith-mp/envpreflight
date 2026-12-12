@@ -9,7 +9,6 @@ docs/out/
 *.tsbuildinfo
 coverage/
 .DS_Store
-*.vsix
 .system_generated/
 *.log
 semgrep-report.json

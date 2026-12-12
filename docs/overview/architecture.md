@@ -3,9 +3,9 @@
 ```
 Project files ──► core: detect ──► checks (runtime, services, docker, envvars, ports) ──► CheckResult[]
                                                                                            │
-                         ┌─────────────────────────────┬───────────────────────────────────┤
-                    CLI renderer                  VS Code panel                       MCP tool
-            (terminal / json / github)        (status bar + report)           envpreflight_check
+                         ┌─────────────────────────────────────────────────────────────────┤
+                    CLI renderer                                                       MCP tool
+            (terminal / json / github)                                         envpreflight_check
                          │
                     --fix / undo (writes .env, runs commands, logs to .envpreflight/)
 ```
@@ -16,7 +16,6 @@ Project files ──► core: detect ──► checks (runtime, services, docker
 | `@envpreflight/core` | tsup | `packages/core/src/index.ts` |
 | `@envpreflight/cli` | tsup, commander | `packages/cli/src/bin.ts` → `dist/bin.js` (`envpreflight`); `ui` lives in `src/tui.ts` |
 | `@envpreflight/mcp` | tsup | `packages/mcp/src/index.ts` |
-| `envpreflight-vscode` | tsup | `packages/vscode/src/extension.ts`, `panel.ts` |
 
 **Interactive UI (`envpreflight ui`).** `packages/cli/src/tui.ts` keeps state and drawing pure (`reduce`, `renderFrame`) and has one terminal loop (`runTui`: raw-mode keypresses, ANSI alternate screen). Fixes go through `runOneFix` in `fix.ts`, the same path as `--fix`, so they are confirmed first and logged for `undo`. Without a TTY it prints the normal report.
 
