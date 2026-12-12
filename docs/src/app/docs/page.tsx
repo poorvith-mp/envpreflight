@@ -22,11 +22,16 @@ import { CodeBlock, TerminalReport, TuiPreview } from '@/components/code';
 import { IconTile } from '@/components/icon';
 import { siteText } from '../../site-text';
 import { RUN_CMD, VSCODE_ID } from '@/lib/site';
+import { BASE, DOCS_UPDATED, FIRST_RELEASE, PERSON_ID, SOFTWARE_ID, breadcrumbs, graph, pageMeta } from '@/lib/seo';
+import { JsonLd } from '@/components/json-ld';
 
-export const metadata: Metadata = {
-  title: 'Docs: envpreflight',
-  description: 'How envpreflight works, every check, command and flag, config, fixes and undo, monorepos, CI, VS Code and MCP.',
-};
+export const metadata: Metadata = pageMeta({
+  path: '/docs',
+  card: 'docs',
+  title: 'envpreflight docs: checks, commands, config and CI',
+  description:
+    'How envpreflight works: every check, command and flag, the config file, fixes and undo, monorepos, exit codes for CI, the VS Code extension and the MCP server.',
+});
 
 const TOC = [
   { id: 'quick-start', label: 'Quick start' },
@@ -244,6 +249,24 @@ export default function DocsPage() {
           </DocSection>
         </div>
       </div>
+      <JsonLd
+        data={graph(
+          {
+            '@type': 'TechArticle',
+            '@id': `${BASE}/docs#article`,
+            headline: 'envpreflight docs: checks, commands, config and CI',
+            url: `${BASE}/docs`,
+            image: `${BASE}/social/og/docs.png`,
+            datePublished: FIRST_RELEASE,
+            dateModified: DOCS_UPDATED,
+            inLanguage: 'en',
+            author: { '@id': PERSON_ID },
+            publisher: { '@id': PERSON_ID },
+            about: { '@id': SOFTWARE_ID },
+          },
+          breadcrumbs([{ name: 'Docs', path: '/docs' }]),
+        )}
+      />
     </>
   );
 }

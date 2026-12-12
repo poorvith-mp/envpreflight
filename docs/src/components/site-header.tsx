@@ -11,6 +11,7 @@ const LINKS = [
   { href: '/#checks', label: 'Checks' },
   { href: '/#surfaces', label: 'Surfaces' },
   { href: '/docs', label: 'Docs' },
+  { href: '/guides', label: 'Guides' },
   { href: '/about', label: 'About' },
 ];
 

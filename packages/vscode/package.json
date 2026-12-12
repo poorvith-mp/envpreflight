@@ -40,5 +40,18 @@
     "@types/vscode": "^1.85.0",
     "typescript": "^5.8.0",
     "tsup": "^8.4.0"
+  },
+  "homepage": "https://envpreflight.poorvithmp.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/poorvith-mp/envpreflight.git",
+    "directory": "packages/vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/poorvith-mp/envpreflight/issues"
+  },
+  "author": {
+    "name": "Poorvith M P",
+    "url": "https://poorvithmp.com"
   }
 }

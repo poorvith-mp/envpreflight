@@ -276,6 +276,9 @@
 .prose-doc :not(pre) > code {
   @apply rounded-md bg-muted px-1.5 py-0.5 text-foreground [overflow-wrap:anywhere] sm:whitespace-nowrap;
 }
+.prose-doc ol {
+  @apply list-decimal space-y-2 pl-5;
+}
 .prose-doc ul {
   @apply list-disc space-y-2 pl-5;
 }

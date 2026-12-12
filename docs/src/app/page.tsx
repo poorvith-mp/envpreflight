@@ -24,6 +24,7 @@ import { Icon, IconTile } from '@/components/icon';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { CodeBlock, CopyCommand, ExitCode } from '@/components/code';
+import { FaqSection } from '@/components/faq';
 import { ACTION_REPO, REPO, RUN_CMD, VSCODE_ID } from '@/lib/site';
 
 const CHECKS: { n: number; icon: IconSvgElement; rich?: ReactNode }[] = [
@@ -243,6 +244,9 @@ export default function HomePage() {
           </div>
         </div>
       </Section>
+
+      <FaqSection />
+
 
       {/* Closing CTA */}
       <section className="mx-auto max-w-6xl px-4 pt-20 sm:px-6 sm:pt-24">

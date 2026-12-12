@@ -1,0 +1,44 @@
+# envpreflight
+
+> envpreflight is a free, open-source (MIT) command-line tool that checks whether a developer's machine can run a repository before they start. Run `npx @envpreflight/cli` in a project root: it reads the manifests already in the repo and checks runtime versions, local databases, Docker, ports and `.env` keys in a few seconds, then prints a fix for each failure. It runs fully locally, makes no network calls and never reads secret values. Built and maintained by Poorvith M P.
+
+Key facts:
+
+- Install and run: `npx @envpreflight/cli` (or `npm install -g @envpreflight/cli`, then `envpreflight`). No config file needed.
+- Current version: 1.1.0 (CLI, core and MCP server on npm). First release: 2026-08-16. License: MIT. Price: free.
+- Runs on macOS, Linux and Windows (native PowerShell or WSL) wherever Node.js is installed.
+- Checks: Node.js, Python, Go and Rust versions (from .nvmrc, package.json engines, .tool-versions, mise.toml, pyproject.toml, .python-version, go.mod, rust-toolchain.toml); PostgreSQL 5432, Redis 6379, MySQL 3306, MongoDB 27017; Docker daemon and docker compose services; keys in .env.example missing from .env (key names only); ports the app needs that another process holds.
+- Exit codes: 0 all passed, 1 blocking failure, 2 warnings only. `--format github` for GitHub Actions annotations, `--json` for scripts.
+- `--fix` runs suggested fixes one at a time after confirmation; stopping a process always asks a person; `envpreflight undo` reverts reversible fixes.
+- Surfaces: CLI (`@envpreflight/cli`), MCP server (`@envpreflight/mcp`, tool `envpreflight_check`, for Claude Code, Cursor, Windsurf), GitHub Action (`poorvith-mp/envpreflight-action`), VS Code extension (source in the repo; not yet on the Marketplace).
+- Privacy: no telemetry or analytics in the tool. .env files are parsed for key names only; values are never stored, printed, logged or returned to an AI agent.
+- Next release (not yet on npm): `envpreflight ui`, a full-screen interactive terminal UI to browse checks and run fixes one by one.
+
+## Docs
+
+- [Docs](https://envpreflight.poorvithmp.com/docs): how it works, every check, command and flag, config file, fixes and undo, monorepos, CI, VS Code and MCP
+- [Full text for language models](https://envpreflight.poorvithmp.com/llms-full.txt): this file plus the docs and FAQ as plain text
+- [README on GitHub](https://github.com/poorvith-mp/envpreflight#readme)
+
+## Guides
+
+- [Check your machine can run a repo before you start](https://envpreflight.poorvithmp.com/guides/new-repo-setup-checklist)
+- [Find missing .env keys compared to .env.example](https://envpreflight.poorvithmp.com/guides/missing-env-keys)
+- [Port already in use: find and stop the process](https://envpreflight.poorvithmp.com/guides/port-already-in-use)
+- [Check your Node.js version matches .nvmrc and engines](https://envpreflight.poorvithmp.com/guides/node-version-nvmrc)
+- [Cannot connect to the Docker daemon: check before you start](https://envpreflight.poorvithmp.com/guides/docker-daemon-not-running)
+- [Add an environment check to CI and git hooks](https://envpreflight.poorvithmp.com/guides/ci-environment-check)
+
+## About
+
+- [About Poorvith M P](https://envpreflight.poorvithmp.com/about): computer science student in Bengaluru, India, who builds and maintains envpreflight. Also builds AIScrubber and GradeForge. Site: https://poorvithmp.com. GitHub: https://github.com/poorvith-mp. X: https://x.com/poorvith_mp. LinkedIn: https://linkedin.com/in/poorvithmp. Email: contact@poorvithmp.com
+- [Privacy and legal](https://envpreflight.poorvithmp.com/privacy): what the tool and this website collect, and the MIT license
+- [Press kit](https://envpreflight.poorvithmp.com/press): description, facts and share cards
+
+## Optional
+
+- [Source code](https://github.com/poorvith-mp/envpreflight)
+- [npm: @envpreflight/cli](https://www.npmjs.com/package/@envpreflight/cli)
+- [npm: @envpreflight/mcp](https://www.npmjs.com/package/@envpreflight/mcp)
+- [GitHub Action](https://github.com/poorvith-mp/envpreflight-action)
+- [Changelog](https://github.com/poorvith-mp/envpreflight/blob/main/CHANGELOG.md)

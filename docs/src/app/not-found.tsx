@@ -3,7 +3,7 @@ import { Home01Icon, BookOpen01Icon, Compass01Icon } from '@hugeicons/core-free-
 import { Icon, IconTile } from '@/components/icon';
 import { Button } from '@/components/ui/button';
 
-export const metadata: Metadata = { title: 'Page not found: envpreflight' };
+export const metadata: Metadata = { title: 'Page not found: envpreflight', robots: { index: false, follow: true } };
 
 export default function NotFound() {
   return (

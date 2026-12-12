@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/csp-hashes.mjs",
+    "build": "next build && node scripts/csp-hashes.mjs && node scripts/llms-full.mjs",
     "start": "next start"
   },
   "dependencies": {

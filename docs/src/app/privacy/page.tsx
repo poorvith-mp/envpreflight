@@ -2,11 +2,16 @@ import type { Metadata } from 'next';
 import { Agreement01Icon, CommandLineIcon, Globe02Icon, Mail01Icon, Shield01Icon } from '@hugeicons/core-free-icons';
 import { DocSection, DocTable, PageHeader, Toc } from '@/components/page-parts';
 import { AUTHOR, REPO } from '@/lib/site';
+import { BASE, PERSON_ID, SOFTWARE_ID, breadcrumbs, graph, pageMeta } from '@/lib/seo';
+import { JsonLd } from '@/components/json-ld';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: '/privacy',
+  card: 'privacy',
   title: 'Privacy and legal: envpreflight',
-  description: 'What envpreflight and this website collect (almost nothing), what they store on your device, and the license and terms.',
-};
+  description:
+    'What envpreflight and this website collect (almost nothing), what they store on your device, and the MIT license and terms.',
+});
 
 const TOC = [
   { id: 'tool', label: 'The tool' },
@@ -107,6 +112,19 @@ export default function PrivacyPage() {
           </DocSection>
         </div>
       </div>
+      <JsonLd
+        data={graph(
+          {
+            '@type': 'WebPage',
+            '@id': `${BASE}/privacy#page`,
+            name: 'Privacy and legal: envpreflight',
+            url: `${BASE}/privacy`,
+            about: { '@id': SOFTWARE_ID },
+            author: { '@id': PERSON_ID },
+          },
+          breadcrumbs([{ name: 'Privacy and legal', path: '/privacy' }]),
+        )}
+      />
     </>
   );
 }
