@@ -5,6 +5,15 @@ All notable changes to `envpreflight` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- **Interactive terminal UI**: `envpreflight ui` (or `envpreflight --interactive`) opens a full-screen, keyboard-driven view of the report: checks grouped by category, failures first, a detail panel with expected vs found and the fix, and key hints. `f` runs the selected fix after a y/n confirmation (process kills get an extra warning) and logs it for `undo`; `r` re-runs; `i` shows issues only. No new dependencies. Without a terminal (CI, pipes, hooks) it prints the normal report instead of waiting for keys, and it always exits with the usual 0 / 1 / 2.
+- The plain report ends with a tip pointing to `envpreflight ui` when run in a terminal with something to fix.
+
+### Fixed
+- `init`, `undo` and `ui` now honour their own `--cwd`; before, the root command took the option and they ran in the current folder.
+
 ## [1.1.0] - 2026-09-12
 
 ### Added

@@ -62,4 +62,14 @@ describe('CLI Integration', () => {
 
     expect(parsed.results.every((r: any) => r.id === 'runtime.node')).toBe(true);
   });
+
+  it('passes --cwd to subcommands instead of the root command', async () => {
+    const cli = createCli();
+    const seen: Record<string, string> = {};
+    for (const c of cli.commands) c.action(function (this: any) { seen[c.name()] = this.opts().cwd; });
+    await cli.parseAsync(['node', 'envpreflight', 'undo', '--cwd', tempDir]);
+    await cli.parseAsync(['node', 'envpreflight', 'ui', '--cwd', tempDir]);
+    expect(seen.undo).toBe(tempDir);
+    expect(seen.ui).toBe(tempDir);
+  });
 });
