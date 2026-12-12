@@ -41,8 +41,9 @@ describe('site worker', () => {
     expect(res.headers.get('Cross-Origin-Opener-Policy')).toBe('same-origin');
     const csp = res.headers.get('Content-Security-Policy') ?? '';
     expect(csp).toContain("frame-ancestors 'none'");
-    expect(csp).toContain('https://fonts.googleapis.com');
-    expect(csp).toContain('https://fonts.gstatic.com');
+    // Fonts are self-hosted (next/font), so the CSP allows no font CDN.
+    expect(csp).not.toContain('fonts.googleapis.com');
+    expect(csp).not.toContain('fonts.gstatic.com');
     expect(csp).not.toMatch(/script-src[^;]*'unsafe-inline'/);
   });
 
@@ -66,7 +67,9 @@ describe('editable content', () => {
     groups: { fields: { key: string; default: string }[] }[];
   };
   const defaults = new Map(schema.groups.flatMap((g) => g.fields.map((f) => [f.key, f.default] as const)));
-  const page = readFileSync(new URL('../docs/src/app/page.tsx', import.meta.url), 'utf8');
+  // Every page of the site, so keys on /about and /docs are checked too.
+  const pages = ['page.tsx', 'about/page.tsx', 'docs/page.tsx', 'privacy/page.tsx'];
+  const page = pages.map((p) => readFileSync(new URL(`../docs/src/app/${p}`, import.meta.url), 'utf8')).join('\n');
 
   it('declares every data-cms key the page uses', () => {
     expect(schema.site).toBe('envpreflight');

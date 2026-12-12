@@ -14,12 +14,14 @@ Project files ──► core: detect ──► checks (runtime, services, docker
 | Package | Built with | Entry |
 |---|---|---|
 | `@envpreflight/core` | tsup | `packages/core/src/index.ts` |
-| `@envpreflight/cli` | tsup, commander | `packages/cli/src/bin.ts` → `dist/bin.js` (`envpreflight`) |
+| `@envpreflight/cli` | tsup, commander | `packages/cli/src/bin.ts` → `dist/bin.js` (`envpreflight`); `ui` lives in `src/tui.ts` |
 | `@envpreflight/mcp` | tsup | `packages/mcp/src/index.ts` |
 | `envpreflight-vscode` | tsup | `packages/vscode/src/extension.ts`, `panel.ts` |
 
+**Interactive UI (`envpreflight ui`).** `packages/cli/src/tui.ts` keeps state and drawing pure (`reduce`, `renderFrame`) and has one terminal loop (`runTui`: raw-mode keypresses, ANSI alternate screen). Fixes go through `runOneFix` in `fix.ts`, the same path as `--fix`, so they are confirmed first and logged for `undo`. Without a TTY it prints the normal report.
+
 ## Site
-`docs/` is a Next.js app with `output: 'export'`; `docs/out` is served by the Cloudflare Worker `envpreflight` (`wrangler.jsonc`, custom domain `envpreflight.poorvithmp.com`).
+`docs/` is a Next.js app with `output: 'export'` (pages: `/`, `/docs`, `/privacy`, `/about`, plus `not-found`, `sitemap.xml`, `robots.txt`), styled with Tailwind v4, shadcn/ui primitives in `src/components/ui` and Hugeicons; fonts are self-hosted with `next/font`; `docs/out` is served by the Cloudflare Worker `envpreflight` (`wrangler.jsonc`, custom domain `envpreflight.poorvithmp.com`).
 
 ```
 request ──► worker/index.js ──► site kit (worker/site-kit.js) ──► env.ASSETS (docs/out)
