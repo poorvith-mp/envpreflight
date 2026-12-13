@@ -18,6 +18,7 @@ import {
   CodeIcon,
 } from '@hugeicons/core-free-icons';
 import { siteRich, siteText } from '../site-text';
+import { DemoLoop } from '@/components/demo-loop';
 import { OrbitStage } from '@/components/orbit-hero';
 import { Icon, IconTile } from '@/components/icon';
 import { Button } from '@/components/ui/button';
@@ -124,6 +125,8 @@ export default function HomePage() {
 
       {/* Checks */}
       <Section id="checks" titleKey="features.title" introKey="features.intro">
+        <DemoLoop demo="02-environment-checks" className="mb-6 rounded-3xl border border-border sm:mb-8"
+          alt="The checks identify the Node version, a missing key and a busy port, with fixes for each." />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 [&>*]:min-w-0">
           {CHECKS.map((c) => (
             <article key={c.n} className="group flex gap-4 rounded-3xl border border-border bg-card p-5 transition-all hover:-translate-y-1 hover:shadow-xl sm:block sm:p-7">
@@ -163,6 +166,8 @@ export default function HomePage() {
       {/* Surfaces */}
       <Section id="surfaces" titleKey="surfaces.title" introKey="surfaces.intro">
         <div className="mx-auto max-w-4xl">
+          <DemoLoop demo="03-cli-mcp" className="mb-8 rounded-3xl border border-border"
+            alt="The same Node.js and Redis checks pass in the CLI and through the MCP server." />
           <div role="tablist" aria-label="Surfaces" className="mx-auto mb-6 grid max-w-sm grid-cols-2 gap-1 rounded-full border border-border bg-muted/60 p-1">
             {SURFACES.map((s) => (
               <button
@@ -210,6 +215,9 @@ export default function HomePage() {
       {/* CI */}
       <Section id="ci" titleKey="ci.title" introKey="ci.intro">
         <div className="grid gap-4 lg:grid-cols-2 [&>*]:min-w-0">
+          <DemoLoop demo="04-ci-integration" mobileWhen="(max-width: 639px), (min-width: 1024px)" className="self-start rounded-3xl border border-border"
+            alt="The preflight step blocks tests on the wrong Node version. Using Node 20 lets the workflow pass." />
+          <div className="flex flex-col gap-4 [&>*]:min-w-0">
           <div className="rounded-3xl border border-border bg-card p-5 sm:p-7">
             <div className="mb-4 flex items-center gap-2 text-sm font-medium">
               <Icon icon={CodeIcon} size={18} /> package.json
@@ -231,6 +239,7 @@ export default function HomePage() {
               <ExitCode code="1" label="blocking failure" tone="text-danger" />
               <ExitCode code="2" label="warnings only" tone="text-warn" />
             </div>
+          </div>
           </div>
         </div>
       </Section>

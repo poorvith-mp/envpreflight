@@ -164,7 +164,24 @@
   }
 }
 
-/* Orbit: cards ride a tilted 3D ring around the devices and always face the viewer. */
+/* Product demos (components/demo-loop.tsx): the still and the 60 fps loop share one grid cell; the loop fades in. */
+.demo-loop > picture {
+  grid-area: 1 / 1;
+}
+.demo-loop img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.demo-loop-motion {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.demo-loop[data-ready] .demo-loop-motion {
+  opacity: 1;
+}
+
+/* Orbit: cards ride a tilted 3D ring around the demo and always face the viewer. */
 @property --orbit-angle {
   syntax: '<angle>';
   inherits: true;

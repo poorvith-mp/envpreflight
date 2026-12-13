@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Site: product demos on the home page (hero, checks, CLI and MCP, CI), light and dark, desktop and mobile. Loops play on fast connections and can be paused; slow connections and reduced motion get the still.
 - **Interactive terminal UI**: `envpreflight ui` (or `envpreflight --interactive`) opens a full-screen, keyboard-driven view of the report: checks grouped by category, failures first, a detail panel with expected vs found and the fix, and key hints. `f` runs the selected fix after a y/n confirmation (process kills get an extra warning) and logs it for `undo`; `r` re-runs; `i` shows issues only. No new dependencies. Without a terminal (CI, pipes, hooks) it prints the normal report instead of waiting for keys, and it always exits with the usual 0 / 1 / 2.
 - The plain report ends with a tip pointing to `envpreflight ui` when run in a terminal with something to fix.
 
