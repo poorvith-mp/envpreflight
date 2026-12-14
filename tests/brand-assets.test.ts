@@ -29,6 +29,12 @@ describe('envpreflight product identity', () => {
     expect(pngSize(og)).toEqual({ width: 1200, height: 630 });
   });
 
+  it('serves a real /favicon.ico for scrapers that skip SVG icons', async () => {
+    const ico = await readFile(new URL('../docs/public/favicon.ico', import.meta.url));
+    expect(ico.readUInt16LE(2)).toBe(1);
+    expect([0, 1, 2].map((i) => ico[6 + 16 * i])).toEqual([16, 32, 48]);
+  });
+
   it('ships every share card at the size its platform expects', async () => {
     const sizes: Record<string, [number, number]> = {
       og: [1200, 630],
